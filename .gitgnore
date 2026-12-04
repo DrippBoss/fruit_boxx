@@ -1,0 +1,11 @@
+# Secrets & Environment Variables
+.env
+
+# Dependencies (for later modules)
+node_modules/
+vendor/
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/

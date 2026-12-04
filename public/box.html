@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Details — FRUITBOXX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-2xl mx-auto bg-light-surface flex flex-col pb-28 relative">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant/40 px-page-margin py-gutter-md flex items-center justify-between">
+      <a href="index.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <span id="box-category-pill" class="px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md">
+        Exotic Crate
+      </span>
+
+      <a href="checkout.html" aria-label="View cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+        <span id="detail-cart-badge" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tabular-nums">0</span>
+      </a>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin pt-gutter-lg">
+
+      <!-- Product Hero Image -->
+      <section aria-label="Box preview">
+        <div class="relative rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant/60">
+          <img id="box-image" src="" alt="" class="w-full h-64 md:h-80 object-cover">
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/95 text-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md">Picked Today</span>
+            </span>
+            <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">bolt</span>
+              <span id="box-eta-badge" class="font-mono text-mono-md tabular-nums">12 min delivery</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Title, Price & Rating -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <h1 id="box-name" class="font-headline text-display-lg-mobile text-light-on-surface text-balance"></h1>
+            <p id="box-description" class="font-body text-body-md text-light-on-surface-variant text-balance mt-gutter-xs"></p>
+          </div>
+          <div class="text-right shrink-0">
+            <span id="box-price" class="font-title text-headline-md text-light-primary tabular-nums"></span>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Tax included</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md pt-gutter-xs">
+          <div class="inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+            <span id="box-rating" class="font-label text-label-md text-light-on-surface tabular-nums"></span>
+            <span id="box-reviews" class="font-body text-body-md text-light-on-surface-variant"></span>
+          </div>
+          <span class="text-light-outline-variant" aria-hidden="true">•</span>
+          <span id="box-hub" class="font-body text-body-md text-light-primary"></span>
+        </div>
+      </section>
+
+      <!-- Delivery Time Highlight Card -->
+      <article class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">electric_moped</span>
+          </div>
+          <div>
+            <h2 id="box-eta-title" class="font-title text-title-md text-light-on-surface"></h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Chilled rider dispatch · 0.8 km away</p>
+          </div>
+        </div>
+        <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">Free</span>
+      </article>
+
+      <!-- What's Inside the Box -->
+      <section aria-label="Box contents" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-light-on-surface">What's Inside the Box</h2>
+          <span id="box-varieties" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums"></span>
+        </div>
+        <ul id="box-items-list" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 divide-y divide-light-outline-variant/40"></ul>
+      </section>
+
+    </main>
+
+    <!-- Sticky Add-to-Box Dock -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-page-margin py-gutter-md flex items-center gap-gutter-md">
+      <div class="inline-flex items-center gap-gutter-sm rounded-full border border-light-outline-variant px-gutter-md py-gutter-sm">
+        <button id="qty-minus" type="button" aria-label="Decrease quantity" class="w-7 h-7 rounded-full hover:bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">remove</span>
+        </button>
+        <span id="qty-value" class="font-mono text-mono-md tabular-nums w-5 text-center">1</span>
+        <button id="qty-plus" type="button" aria-label="Increase quantity" class="w-7 h-7 rounded-full hover:bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+        </button>
+      </div>
+      <button id="add-box-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+        <span id="add-box-label" class="font-label text-label-lg tabular-nums">Add to Box</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const { getBoxBySlug, addToCart, getCartSummary, formatPrice } = window.FruitBoxx;
+      const params = new URLSearchParams(window.location.search);
+      const box = getBoxBySlug(params.get('slug'));
+      let qty = 1;
+
+      document.title = `${box.name} — FRUITBOXX`;
+      document.getElementById('box-category-pill').textContent = `${box.categoryLabel} Crate`;
+      document.getElementById('box-category-pill').className = `px-gutter-md py-gutter-xs rounded-full ${box.badgeBg} ${box.badgeText} font-label text-label-md`;
+      document.getElementById('box-image').src = box.image;
+      document.getElementById('box-image').alt = box.name;
+      document.getElementById('box-eta-badge').textContent = `${box.etaMins} min delivery`;
+      document.getElementById('box-name').textContent = box.name;
+      document.getElementById('box-description').textContent = box.description;
+      document.getElementById('box-price').textContent = formatPrice(box.price);
+      document.getElementById('box-rating').textContent = String(box.rating);
+      document.getElementById('box-reviews').textContent = `(${box.reviews} reviews)`;
+      document.getElementById('box-hub').textContent = `In stock at ${box.hub}`;
+      document.getElementById('box-eta-title').textContent = `Arrives in ${box.etaMins} mins`;
+      document.getElementById('box-varieties').textContent = `${box.items.length} varieties`;
+
+      document.getElementById('box-items-list').innerHTML = box.items.map((item) => `
+        <li class="p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md ${item.tint} flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">${item.icon}</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">${item.name}</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">${item.note}</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${item.qty}</span>
+            <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums">${item.grams}</p>
+          </div>
+        </li>
+      `).join('');
+
+      function syncAddLabel() {
+        document.getElementById('qty-value').textContent = String(qty);
+        document.getElementById('add-box-label').textContent = `Add to Box · ${formatPrice(box.price * qty)}`;
+        document.getElementById('detail-cart-badge').textContent = String(getCartSummary().count);
+      }
+
+      document.getElementById('qty-minus').addEventListener('click', () => {
+        if (qty > 1) { qty -= 1; syncAddLabel(); }
+      });
+      document.getElementById('qty-plus').addEventListener('click', () => {
+        qty += 1; syncAddLabel();
+      });
+      document.getElementById('add-box-btn').addEventListener('click', () => {
+        addToCart(box.id, qty);
+        syncAddLabel();
+        const label = document.getElementById('add-box-label');
+        label.textContent = 'Added to Bag!';
+        setTimeout(syncAddLabel, 900);
+      });
+
+      syncAddLabel();
+    })();
+  </script>
+</body>
+</html>

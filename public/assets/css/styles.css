@@ -1,0 +1,35 @@
+/* FRUITBOXX Design System Custom Styles */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Hide scrollbars on horizontal chip lists while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle card hover lift on desktop */
+@media (hover: hover) {
+  .box-card {
+    transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+  }
+  .box-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -8px rgba(0, 101, 44, 0.12);
+  }
+}

@@ -1,0 +1,482 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZestBox — Fresh Fruit Boxes in 12 Mins</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#A73A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD651E',
+        'light-on-secondary-container': '#571A00',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B64C62',
+        'light-on-tertiary-container': '#FFF1F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#F6FBF2',
+        'light-surface-dim': '#D6DCD3',
+        'light-surface-bright': '#F6FBF2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-surface-container-highest': '#DFE4DB',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'light-inverse-primary': '#79DB8D',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#F66018',
+        'dark-on-secondary-container': '#320C00',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-dim': '#0F1510',
+        'dark-surface-bright': '#353B34',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-surface-container-highest': '#313630',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+        'dark-inverse-primary': '#006D30',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Delivery Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/40 px-page-margin py-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Delivering in</span>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">bolt</span>
+                <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">12 min</span>
+              </span>
+            </div>
+            <button type="button" class="flex items-center gap-gutter-xs text-left group">
+              <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">742 Evergreen Way</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <!-- COMPONENT: badge-numeric -->
+          <span id="header-cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="mt-gutter-md">
+        <label for="search-boxes" class="sr-only">Search fruit boxes</label>
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant/80">
+          <span class="material-symbols-outlined text-[20px] text-light-outline" aria-hidden="true">search</span>
+          <input id="search-boxes" type="search" placeholder="Search mango, citrus, berry boxes..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin pt-gutter-lg">
+
+      <!-- Editorial Hero Banner -->
+      <section aria-label="Featured harvest">
+        <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden">
+          <div class="relative h-44 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgZY7AGrzpTOLrYawKkb9XwJF6VDRRZ13QgYKY5DUBwwhlFqxV70hUcxw30K16ygnYDc2R5Ig8dNHR8Esa9apWNspadChwwD0L4hGKUEyi33NbtRTAQ86gxT0XvrH2qwzFcgJUExOXUji96nyMAtEWSRn08-BYrlVzPXAyp-qWMNmFmCiz6KUr9WI4hP-vVjYqKUg8meVvg-wCpygTTNsmaY5CH5ikmTOS7vcjphjAeBqijSLUifwU5XTuUWU" alt="Tropical Sunset fruit box filled with mango, dragonfruit, passionfruit, and rambutan" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/65 to-transparent"></div>
+            <div class="absolute top-gutter-md left-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Picked at Dawn</span>
+              </span>
+            </div>
+            <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-end justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-sm text-light-inverse-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Box of the Day</p>
+                <h1 class="font-headline text-headline-lg-mobile text-light-surface-container-lowest text-balance" data-design-text-token="headline-lg-mobile">
+                  Tropical Sunset Box
+                </h1>
+              </div>
+              <a href="../product-detail/ProductDetail.html" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Inspect</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Filter Chips -->
+      <section aria-label="Fruit box categories">
+        <div class="flex items-center justify-between mb-gutter-sm">
+          <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Browse by Crate</h2>
+          <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">5 boxes</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs -mx-page-margin px-page-margin" role="tablist" aria-label="Categories">
+          <!-- COMPONENT: chip-filter-active -->
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" data-category="all" aria-pressed="true" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">All Boxes</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-category="exotic" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Exotic</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-category="seasonal" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Seasonal</span>
+          </button>
+
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-category="vitamin-c" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">wb_sunny</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Vitamin C Loaded</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-category="mixtures" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Fruit Mixtures</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Fruit Boxes Grid -->
+      <section aria-label="Curated fruit boxes" class="flex flex-col gap-gutter-lg">
+        <div id="box-grid" class="grid grid-cols-1 gap-gutter-md">
+
+          <!-- Card 1: Exotic -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="exotic" class="box-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden flex flex-col">
+            <a href="../product-detail/ProductDetail.html" class="block relative h-40 w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgZY7AGrzpTOLrYawKkb9XwJF6VDRRZ13QgYKY5DUBwwhlFqxV70hUcxw30K16ygnYDc2R5Ig8dNHR8Esa9apWNspadChwwD0L4hGKUEyi33NbtRTAQ86gxT0XvrH2qwzFcgJUExOXUji96nyMAtEWSRn08-BYrlVzPXAyp-qWMNmFmCiz6KUr9WI4hP-vVjYqKUg8meVvg-wCpygTTNsmaY5CH5ikmTOS7vcjphjAeBqijSLUifwU5XTuUWU" alt="Tropical Sunset Box" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-light-tertiary text-light-on-tertiary font-label text-label-sm" data-design-text-token="label-sm">
+                Exotic
+              </span>
+              <span class="absolute top-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-lowest/95 text-light-primary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">
+                12 min
+              </span>
+            </a>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tropical Sunset Box</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">1.2 kg · Mango, dragonfruit, passionfruit</p>
+                </div>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-xs">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$18.50</span>
+                <button type="button" class="quick-add-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change" data-price="18.50">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Box</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2: Vitamin C Loaded -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="vitamin-c" class="box-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden flex flex-col">
+            <a href="../product-detail/ProductDetail.html" class="block relative h-40 w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDX3_rpntRrAAs76VdmqlKLqe104m0YoOLTB8ew_4P9B4dKWjhA896oEGr_KlxARfrcJbgHW5O0SCIH1gZpKbarqfc_969Whgxlr_Q3VgRfKzkmBWIYT0kNLGByRpAadNPXAD4l3uuDGIqhklH860V2ZkPVwT6l_T1qlfdLPSCM6uBtKiOc0Td9mqehWsHv9nqrH4ErcQoDGDS8WlqrMlJpyTsabxkFbhfnqIutwyLoW0H9PDcG6Ixrqrh26so" alt="Citrus Immunity Box" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">
+                Vitamin C Loaded
+              </span>
+              <span class="absolute top-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-lowest/95 text-light-primary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">
+                10 min
+              </span>
+            </a>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Citrus Immunity Box</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">1.4 kg · Blood orange, kiwi, yuzu, grapefruit</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-xs">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$16.00</span>
+                <button type="button" class="quick-add-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change" data-price="16.00">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Box</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3: Seasonal -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="seasonal" class="box-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden flex flex-col">
+            <a href="../product-detail/ProductDetail.html" class="block relative h-40 w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2cgDXg2VnsEcQZzX--X6Cny0NYIiwGGqwRNqwLwIO0DuQr7lOCIg4Qk_E0NTLe9hF5qZaVSXew7vwp86RsujFMNukcGbO1c8J6e8F3aHw06vk3j5DNf2VnMU_SNk-ypXzLYvUCBZwFOsWIxW_VQAgbZ-thUvoHbXg4ygA-kULtjWGryWOqq5sLYPC56GwK1itk1QKDKWIQvpdx4s4_ZBeJqKd059tTp1t4C5Wal0AhmOoaY947gBi9PE-sg" alt="Autumn Orchard Crisp Box" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">
+                Seasonal
+              </span>
+              <span class="absolute top-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-lowest/95 text-light-primary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">
+                12 min
+              </span>
+            </a>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Autumn Orchard Crisp</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">1.5 kg · Honeycrisp apple, Asian pear, figs</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-xs">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$15.00</span>
+                <button type="button" class="quick-add-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change" data-price="15.00">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Box</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 4: Fruit Mixtures -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="mixtures" class="box-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden flex flex-col">
+            <a href="../product-detail/ProductDetail.html" class="block relative h-40 w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx2L-N9SbRT-z1j_w98eaFK89xI2xVAlhi-4kEa_FCEkpNHbzUtsyF4MwhCjfkg2bLUXn6rJPT26kiMuiJAXQbpILkik1tDA5ic0cZqgDUR77tnOji8FoChDm4IgCPhLZA5UAoys7DhSa8Ln9UEskkIY-OxAkHpCvrvmA8bf2Ek93gQUNBZj-XIh8GUkBmLmTH8pKQw_oul-XYArS4-K-eb6NOcWBPSPW5sB5z6pfAvGV5CkGW-NDPDA" alt="Berry and Melon Medley Box" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-high text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">
+                Fruit Mixtures
+              </span>
+              <span class="absolute top-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-lowest/95 text-light-primary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">
+                12 min
+              </span>
+            </a>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Berry &amp; Melon Medley</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">800 g · Strawberries, blueberries, cantaloupe</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-xs">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$14.50</span>
+                <button type="button" class="quick-add-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change" data-price="14.50">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Box</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 5: Exotic -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="exotic" class="box-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden flex flex-col">
+            <a href="../product-detail/ProductDetail.html" class="block relative h-40 w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQjiLswkf-1maZ0indqY305lZVkYjuRimBf7mCME-7aEnxINpcGRakJqaNhdm48VtdxMmHxWjZ7XWOYR1mGQ6jtuKlaRTctu6Xd1wdPPF0R5WeP7RQlw4Qw64bshHsxVPZXJiENmbUROhmCk7ItcbGV8TNuIFY75hN6YBgLKhZzmUeCJAJHcPAGc4FZw5auq6-nyWLI3irSLu68gbI3__Qy6OS3dfwD3XhdRXIsh5LZc-RqoVphddIzianX6hoei4" alt="Dragonfruit and Lychee Crate" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-light-tertiary text-light-on-tertiary font-label text-label-sm" data-design-text-token="label-sm">
+                Exotic
+              </span>
+              <span class="absolute top-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-lowest/95 text-light-primary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">
+                15 min
+              </span>
+            </a>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Dragonfruit &amp; Lychee Crate</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">1.0 kg · Pink pitaya, lychee, starfruit</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-xs">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$21.00</span>
+                <button type="button" class="quick-add-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change" data-price="21.00">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Box</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Quick-Checkout Bar -->
+    <div class="fixed bottom-16 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30">
+      <a href="../checkout/ExpressCheckout.html" class="flex items-center justify-between px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary shadow-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-on-primary text-light-primary font-mono text-mono-md tabular-nums" id="floating-cart-count">2</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Express Checkout</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-mono text-mono-md tabular-nums" id="floating-cart-total" data-design-text-token="mono-md">$34.50</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-gutter-lg py-gutter-sm">
+      <div class="grid grid-cols-4 items-center">
+        <a href="Home.html" class="flex flex-col items-center gap-0.5 text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../product-detail/ProductDetail.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Boxes</span>
+        </a>
+        <a href="../checkout/ExpressCheckout.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bolt</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Checkout</span>
+        </a>
+        <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Account</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.category-chip');
+      const cards = document.querySelectorAll('.box-card');
+      const addBtns = document.querySelectorAll('.quick-add-btn');
+      const countEl = document.getElementById('floating-cart-count');
+      const badgeEl = document.getElementById('header-cart-badge');
+      const totalEl = document.getElementById('floating-cart-total');
+
+      let cartCount = 2;
+      let cartTotal = 34.50;
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.getAttribute('data-category');
+          chips.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+
+          cards.forEach((card) => {
+            if (cat === 'all' || card.getAttribute('data-category') === cat) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      addBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const price = parseFloat(btn.getAttribute('data-price') || '0');
+          cartCount += 1;
+          cartTotal += price;
+          countEl.textContent = String(cartCount);
+          badgeEl.querySelector('span').textContent = String(cartCount);
+          totalEl.textContent = '$' + cartTotal.toFixed(2);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

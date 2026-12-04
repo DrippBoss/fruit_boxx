@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRUITBOXX — Fresh Custom Fruit Boxes in 12 Mins</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-5xl mx-auto bg-light-surface flex flex-col pb-32 relative">
+
+    <!-- Top Delivery Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant/40 px-page-margin py-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-gutter-xs flex-wrap">
+              <span class="font-title text-title-md text-light-primary tracking-tight">FRUITBOXX</span>
+              <span class="text-light-outline-variant">•</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">bolt</span>
+                <span class="font-mono text-mono-md tabular-nums">12 min</span>
+              </span>
+            </div>
+            <button type="button" class="flex items-center gap-gutter-xs text-left group">
+              <span class="font-body text-body-md text-light-on-surface-variant truncate">Indiranagar, 100 Feet Rd, Bengaluru</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="checkout.html" aria-label="Open cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span id="header-cart-badge" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
+            <span class="font-label text-label-sm">0</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Search Input -->
+      <div class="mt-gutter-md">
+        <label for="search-boxes" class="sr-only">Search fruit boxes</label>
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant/80">
+          <span class="material-symbols-outlined text-[20px] text-light-outline" aria-hidden="true">search</span>
+          <input id="search-boxes" type="search" placeholder="Search citrus, exotic, mango, seasonal boxes..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin pt-gutter-lg">
+
+      <!-- Editorial Hero Banner -->
+      <section aria-label="Featured harvest">
+        <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden">
+          <div class="relative h-48 md:h-60 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgZY7AGrzpTOLrYawKkb9XwJF6VDRRZ13QgYKY5DUBwwhlFqxV70hUcxw30K16ygnYDc2R5Ig8dNHR8Esa9apWNspadChwwD0L4hGKUEyi33NbtRTAQ86gxT0XvrH2qwzFcgJUExOXUji96nyMAtEWSRn08-BYrlVzPXAyp-qWMNmFmCiz6KUr9WI4hP-vVjYqKUg8meVvg-wCpygTTNsmaY5CH5ikmTOS7vcjphjAeBqijSLUifwU5XTuUWU" alt="Tropical Sunset fruit box filled with mango, dragonfruit, passionfruit, and rambutan" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/65 to-transparent"></div>
+            <div class="absolute top-gutter-md left-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span class="font-label text-label-sm">Picked at Dawn</span>
+              </span>
+            </div>
+            <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-end justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-sm text-light-inverse-on-surface uppercase tracking-wider">Box of the Day</p>
+                <h1 class="font-headline text-headline-lg-mobile md:text-display-lg text-light-surface-container-lowest text-balance">
+                  Tropical Sunset Box
+                </h1>
+              </div>
+              <a href="box.html?slug=tropical-sunset-box" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-md">Inspect</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Filter Chips -->
+      <section aria-label="Fruit box categories">
+        <div class="flex items-center justify-between mb-gutter-sm">
+          <h2 class="font-title text-title-lg text-light-on-surface">Browse by Crate</h2>
+          <span id="visible-count" class="font-mono text-mono-md text-light-primary tabular-nums">5 boxes</span>
+        </div>
+        <div class="no-scrollbar flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="tablist" aria-label="Categories">
+          <button data-category="all" aria-pressed="true" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md">All Boxes</span>
+          </button>
+          <button data-category="vitamin-c" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">wb_sunny</span>
+            <span class="font-label text-label-md">Vitamin C Loaded</span>
+          </button>
+          <button data-category="exotic" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md">Exotic</span>
+          </button>
+          <button data-category="seasonal" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md">Seasonal Hand-Pick</span>
+          </button>
+          <button data-category="mixtures" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md">Fruit Mixtures</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Fruit Boxes Grid -->
+      <section aria-label="Curated fruit boxes" class="flex flex-col gap-gutter-lg">
+        <div id="box-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md"></div>
+        <p id="empty-state" class="hidden text-center py-8 font-body text-body-md text-light-on-surface-variant">
+          No fruit boxes match your search. Try "citrus", "mango", or "seasonal".
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Floating Quick-Checkout Bar -->
+    <div id="floating-checkout-bar" class="fixed bottom-16 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-md z-30">
+      <a href="checkout.html" class="flex items-center justify-between px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary shadow-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-on-primary text-light-primary font-mono text-mono-md tabular-nums" id="floating-cart-count">0</span>
+          <span class="font-label text-label-lg">Express Checkout</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-mono text-mono-md tabular-nums" id="floating-cart-total">₹0</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-gutter-lg py-gutter-sm md:rounded-t-xl md:border-x">
+      <div class="grid grid-cols-4 items-center">
+        <a href="index.html" class="flex flex-col items-center gap-0.5 text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="box.html?slug=citrus-immunity-box" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-sm">Boxes</span>
+        </a>
+        <a href="checkout.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bolt</span>
+          <span class="font-label text-label-sm">Checkout</span>
+        </a>
+        <button type="button" onclick="alert('FRUITBOXX Guest & Account Login coming with Node/MySQL API!')" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm">Account</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const { BOXES, addToCart, getCartSummary, formatPrice } = window.FruitBoxx;
+      const grid = document.getElementById('box-grid');
+      const emptyState = document.getElementById('empty-state');
+      const visibleCountEl = document.getElementById('visible-count');
+      const searchInput = document.getElementById('search-boxes');
+      const chips = document.querySelectorAll('.category-chip');
+      const countEl = document.getElementById('floating-cart-count');
+      const badgeEl = document.getElementById('header-cart-badge');
+      const totalEl = document.getElementById('floating-cart-total');
+      const floatingBar = document.getElementById('floating-checkout-bar');
+
+      let activeCategory = 'all';
+      let searchQuery = '';
+
+      function syncCartUI() {
+        const { count, subtotal } = getCartSummary();
+        countEl.textContent = String(count);
+        badgeEl.querySelector('span').textContent = String(count);
+        totalEl.textContent = formatPrice(subtotal);
+        floatingBar.classList.toggle('hidden', count === 0);
+      }
+
+      function renderBoxes() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = BOXES.filter((b) => {
+          const matchesCat = activeCategory === 'all' || b.category === activeCategory;
+          const matchesQuery = !q ||
+            b.name.toLowerCase().includes(q) ||
+            b.summary.toLowerCase().includes(q) ||
+            b.categoryLabel.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        visibleCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'box' : 'boxes'}`;
+        emptyState.classList.toggle('hidden', filtered.length > 0);
+
+        grid.innerHTML = filtered.map((box) => `
+          <article class="box-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden flex flex-col">
+            <a href="box.html?slug=${encodeURIComponent(box.slug)}" class="block relative h-44 w-full">
+              <img src="${box.image}" alt="${box.name}" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-sm ${box.badgeBg} ${box.badgeText} font-label text-label-sm">
+                ${box.categoryLabel}
+              </span>
+              <span class="absolute top-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-lowest/95 text-light-primary font-mono text-mono-md tabular-nums">
+                ${box.etaMins} min
+              </span>
+            </a>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <header>
+                <a href="box.html?slug=${encodeURIComponent(box.slug)}" class="hover:underline">
+                  <h3 class="font-title text-title-md text-light-on-surface">${box.name}</h3>
+                </a>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-0.5">${box.weightLabel} · ${box.summary}</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-xs">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums">${formatPrice(box.price)}</span>
+                <button type="button" data-box-id="${box.id}" class="quick-add-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span class="font-label text-label-md">Add to Box</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.quick-add-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            addToCart(btn.getAttribute('data-box-id'), 1);
+            syncCartUI();
+            const label = btn.querySelector('span:last-child');
+            label.textContent = 'Added!';
+            setTimeout(() => { label.textContent = 'Add to Box'; }, 700);
+          });
+        });
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.getAttribute('data-category');
+          chips.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          renderBoxes();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderBoxes();
+      });
+
+      renderBoxes();
+      syncCartUI();
+    })();
+  </script>
+</body>
+</html>

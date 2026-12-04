@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Express Checkout — FRUITBOXX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-2xl mx-auto bg-light-surface flex flex-col pb-32 relative">
+
+    <!-- Contextual Task Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant/40 px-page-margin py-gutter-md flex items-center justify-between">
+      <a href="index.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 class="font-title text-title-lg text-light-on-surface">Express Checkout</h1>
+
+      <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container">
+        <span class="material-symbols-outlined text-[13px]" aria-hidden="true">bolt</span>
+        <span id="header-eta" class="font-mono text-mono-md tabular-nums">12 min</span>
+      </span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin pt-gutter-lg">
+
+      <!-- 1. Drop-off & Speed -->
+      <section aria-label="Delivery address and speed" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">1. Drop-off &amp; Speed</h2>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+            </div>
+            <div class="min-w-0">
+              <p id="address-line" class="font-title text-title-md text-light-on-surface truncate">42, 100 Feet Rd, Indiranagar, Bengaluru</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">Leave at door · Ring bell</p>
+            </div>
+          </div>
+          <button id="edit-address-btn" type="button" class="font-label text-label-md text-light-primary shrink-0">Edit</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div role="button" tabindex="0" data-speed="priority" class="speed-card rounded-lg bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md flex flex-col gap-gutter-xs cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface">Priority</span>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">12 min</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">Direct rider · Free</p>
+          </div>
+
+          <div role="button" tabindex="0" data-speed="standard" class="speed-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface">Standard</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">25 min</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">Eco route · -₹30</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Your Fruit Boxes -->
+      <section aria-label="Order items" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="cart-heading" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">2. Your Boxes (0)</h2>
+          <a href="index.html" class="font-label text-label-md text-light-primary">+ Add more</a>
+        </div>
+
+        <div id="checkout-items" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 divide-y divide-light-outline-variant/40"></div>
+      </section>
+
+      <!-- 3. One-Tap Payment -->
+      <section aria-label="One-tap payment" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">3. One-Tap Payment</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-pay="upi" class="pay-method rounded-lg bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md flex flex-col items-center gap-gutter-xs" aria-pressed="true">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface" aria-hidden="true">qr_code_scanner</span>
+            <span class="font-label text-label-md text-light-on-surface">UPI / GPay</span>
+          </button>
+
+          <button type="button" data-pay="card" class="pay-method rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs" aria-pressed="false">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-md text-light-on-surface-variant tabular-nums">Card •• 4242</span>
+          </button>
+
+          <button type="button" data-pay="cod" class="pay-method rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs" aria-pressed="false">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+            <span class="font-label text-label-md text-light-on-surface-variant">Cash / COD</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Order Summary -->
+      <section aria-label="Order summary" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span id="summary-subtotal-label" class="font-body text-body-md text-light-on-surface-variant">Subtotal (0 boxes)</span>
+          <span id="summary-subtotal" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-light-on-surface-variant">Express Delivery</span>
+          <span id="delivery-fee" class="font-mono text-mono-md text-light-primary tabular-nums">Free</span>
+        </div>
+        <div class="border-t border-light-outline-variant/60 pt-gutter-sm flex items-center justify-between">
+          <span class="font-title text-title-lg text-light-on-surface">Total</span>
+          <span id="order-total" class="font-title text-headline-md text-light-on-surface tabular-nums">₹0</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Express Pay Dock -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-page-margin py-gutter-md flex flex-col gap-gutter-xs">
+      <button id="pay-now-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.99] transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        <span id="pay-now-label" class="font-label text-label-lg tabular-nums">Pay ₹0 Now</span>
+      </button>
+      <p id="pay-status" class="text-center font-label text-label-sm text-light-on-surface-variant">
+        Instant dispatch from Cold-Hub #4 (Indiranagar) · Arrives in 12 mins
+      </p>
+    </div>
+
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const { getCartSummary, updateQty, clearCart, formatPrice } = window.FruitBoxx;
+      const itemsContainer = document.getElementById('checkout-items');
+      const speedCards = document.querySelectorAll('.speed-card');
+      const payMethods = document.querySelectorAll('.pay-method');
+      const payBtn = document.getElementById('pay-now-btn');
+      const payStatus = document.getElementById('pay-status');
+      let speed = 'priority';
+
+      function renderCheckout() {
+        const { count, subtotal, items } = getCartSummary();
+        document.getElementById('cart-heading').textContent = `2. Your Boxes (${count})`;
+        document.getElementById('summary-subtotal-label').textContent = `Subtotal (${count} ${count === 1 ? 'box' : 'boxes'})`;
+        document.getElementById('summary-subtotal').textContent = formatPrice(subtotal);
+
+        const discount = speed === 'standard' && subtotal > 100 ? -30 : 0;
+        const total = Math.max(0, subtotal + discount);
+
+        document.getElementById('delivery-fee').textContent = discount < 0 ? '-₹30' : 'Free';
+        document.getElementById('order-total').textContent = formatPrice(total);
+        document.getElementById('pay-now-label').textContent = count > 0 ? `Pay ${formatPrice(total)} Now` : 'Bag is Empty';
+        payBtn.disabled = count === 0;
+        payBtn.classList.toggle('opacity-50', count === 0);
+
+        if (items.length === 0) {
+          itemsContainer.innerHTML = `
+            <div class="p-gutter-lg text-center">
+              <p class="font-body text-body-md text-light-on-surface-variant">Your FRUITBOXX bag is empty.</p>
+              <a href="index.html" class="inline-block mt-gutter-sm font-label text-label-md text-light-primary underline">Browse fresh fruit boxes</a>
+            </div>
+          `;
+          return;
+        }
+
+        itemsContainer.innerHTML = items.map((item) => `
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-md object-cover shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">${item.name}</p>
+                <p class="font-body text-body-md text-light-on-surface-variant tabular-nums">${item.weightLabel} · ${formatPrice(item.price)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-id="${item.id}" data-delta="-1" class="qty-btn w-7 h-7 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low">-</button>
+              <span class="font-mono text-mono-md w-6 text-center tabular-nums">${item.qty}</span>
+              <button type="button" data-id="${item.id}" data-delta="1" class="qty-btn w-7 h-7 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        itemsContainer.querySelectorAll('.qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            updateQty(btn.getAttribute('data-id'), Number(btn.getAttribute('data-delta')));
+            renderCheckout();
+          });
+        });
+      }
+
+      speedCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          speed = card.getAttribute('data-speed');
+          speedCards.forEach((c) => {
+            c.classList.remove('border-2', 'border-light-primary');
+            c.classList.add('border', 'border-light-outline-variant');
+          });
+          card.classList.remove('border', 'border-light-outline-variant');
+          card.classList.add('border-2', 'border-light-primary');
+          document.getElementById('header-eta').textContent = speed === 'priority' ? '12 min' : '25 min';
+          payStatus.textContent = speed === 'priority'
+            ? 'Instant dispatch from Cold-Hub #4 · Arrives in 12 mins'
+            : 'Eco route dispatch · Arrives in 25 mins';
+          renderCheckout();
+        });
+      });
+
+      payMethods.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          payMethods.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('border-2', 'border-light-primary');
+            b.classList.add('border', 'border-light-outline-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('border', 'border-light-outline-variant');
+          btn.classList.add('border-2', 'border-light-primary');
+        });
+      });
+
+      document.getElementById('edit-address-btn').addEventListener('click', () => {
+        const current = document.getElementById('address-line').textContent;
+        const next = prompt('Enter delivery address:', current);
+        if (next && next.trim()) {
+          document.getElementById('address-line').textContent = next.trim();
+        }
+      });
+
+      payBtn.addEventListener('click', () => {
+        const orderNum = 'FBX-' + Math.floor(100000 + Math.random() * 900000);
+        clearCart();
+        renderCheckout();
+        payStatus.textContent = `Order ${orderNum} confirmed! Packing at Cold-Hub #4 now.`;
+        payStatus.classList.add('text-light-primary', 'font-semibold');
+      });
+
+      renderCheckout();
+    })();
+  </script>
+</body>
+</html>
